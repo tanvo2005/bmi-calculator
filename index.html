@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Tính chỉ số BMI từ cân nặng và chiều cao của bạn.">
+  <title>BMI Calculator</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="page">
+    <section class="calculator-card" aria-labelledby="page-title">
+      <header class="card-header">
+        <p class="eyebrow">SỨC KHỎE CỦA BẠN</p>
+        <h1 id="page-title">BMI CALCULATOR</h1>
+        <p class="intro">Nhập cân nặng và chiều cao để tính chỉ số BMI của bạn.</p>
+      </header>
+
+      <form id="bmiForm" novalidate>
+        <div class="form-group">
+          <label for="weight">Cân nặng</label>
+          <div class="input-with-unit">
+            <input
+              id="weight"
+              name="weight"
+              type="number"
+              min="0"
+              step="any"
+              placeholder="Ví dụ: 60"
+              inputmode="decimal"
+              autocomplete="off"
+              required
+            >
+            <span class="unit" aria-hidden="true">kg</span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="height">Chiều cao</label>
+          <div class="input-with-unit">
+            <input
+              id="height"
+              name="height"
+              type="number"
+              min="0"
+              step="any"
+              placeholder="Ví dụ: 170"
+              inputmode="decimal"
+              autocomplete="off"
+              required
+            >
+            <span class="unit" aria-hidden="true">cm</span>
+          </div>
+        </div>
+
+        <button id="calculateBtn" type="submit">TÍNH BMI</button>
+      </form>
+
+      <section id="bmiResult" class="result" aria-live="polite" hidden>
+        <p class="result-label">CHỈ SỐ BMI CỦA BẠN</p>
+        <p class="result-value"><span id="bmiValue"></span></p>
+      </section>
+
+      <section class="classification" aria-labelledby="classification-title">
+        <h2 id="classification-title">Phân loại BMI</h2>
+        <ul>
+          <li><span>Thiếu cân</span><span>Dưới 18.5</span></li>
+          <li><span>Bình thường</span><span>18.5 – 24.9</span></li>
+          <li><span>Thừa cân</span><span>Từ 25 trở lên</span></li>
+        </ul>
+      </section>
+    </section>
+    <p class="page-note">Kết quả chỉ mang tính tham khảo.</p>
+  </main>
+</body>
+</html>
