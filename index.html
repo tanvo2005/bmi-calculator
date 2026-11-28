@@ -1,25 +1,26 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Tính chỉ số BMI từ cân nặng và chiều cao của bạn.">
+  <meta name="description" content="Calculate your BMI from your weight and height.">
   <title>BMI Calculator</title>
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
 </head>
 <body>
   <main class="page">
+    <button id="registerBtn" class="register-trigger" type="button">REGISTER</button>
     <section class="calculator-card" aria-labelledby="page-title">
       <header class="card-header">
-        <p class="eyebrow">SỨC KHỎE CỦA BẠN</p>
+        <p class="eyebrow">YOUR HEALTH</p>
         <h1 id="page-title">BMI CALCULATOR</h1>
-        <p class="intro">Nhập cân nặng và chiều cao để tính chỉ số BMI của bạn.</p>
+        <p class="intro">Enter your weight and height to calculate your BMI.</p>
       </header>
 
       <form id="bmiForm" novalidate>
         <div class="form-group">
-          <label for="weight">Cân nặng</label>
+          <label for="weight">Weight</label>
           <div class="input-with-unit">
             <input
               id="weight"
@@ -27,7 +28,7 @@
               type="number"
               min="0"
               step="any"
-              placeholder="Ví dụ: 60"
+              placeholder="For example: 60"
               inputmode="decimal"
               autocomplete="off"
               required
@@ -37,7 +38,7 @@
         </div>
 
         <div class="form-group">
-          <label for="height">Chiều cao</label>
+          <label for="height">Height</label>
           <div class="input-with-unit">
             <input
               id="height"
@@ -45,7 +46,7 @@
               type="number"
               min="0"
               step="any"
-              placeholder="Ví dụ: 170"
+              placeholder="For example: 170"
               inputmode="decimal"
               autocomplete="off"
               required
@@ -54,24 +55,93 @@
           </div>
         </div>
 
-        <button id="calculateBtn" type="submit">TÍNH BMI</button>
+        <button id="calculateBtn" type="submit">CALCULATE BMI</button>
       </form>
 
       <section id="bmiResult" class="result" aria-live="polite" hidden>
-        <p class="result-label">CHỈ SỐ BMI CỦA BẠN</p>
+        <p class="result-label">YOUR BMI</p>
         <p class="result-value"><span id="bmiValue"></span></p>
       </section>
 
       <section class="classification" aria-labelledby="classification-title">
-        <h2 id="classification-title">Phân loại BMI</h2>
+        <h2 id="classification-title">BMI Classification</h2>
         <ul>
-          <li><span>Thiếu cân</span><span>Dưới 18.5</span></li>
-          <li><span>Bình thường</span><span>18.5 – 24.9</span></li>
-          <li><span>Thừa cân</span><span>Từ 25 trở lên</span></li>
+          <li><span>Underweight</span><span>Below 18.5</span></li>
+          <li><span>Normal weight</span><span>18.5 – 24.9</span></li>
+          <li><span>Overweight</span><span>25 and above</span></li>
         </ul>
       </section>
     </section>
-    <p class="page-note">Kết quả chỉ mang tính tham khảo.</p>
+    <p class="page-note">Results are for reference only.</p>
   </main>
+
+  <div id="registerOverlay" class="register-overlay" hidden>
+    <section
+      id="registerPanel"
+      class="register-panel"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="registerTitle"
+    >
+      <header class="register-header">
+        <p class="eyebrow">CREATE AN ACCOUNT</p>
+        <h2 id="registerTitle">REGISTER</h2>
+        <p class="intro">Enter your details to create a demo account.</p>
+      </header>
+
+      <form id="registerForm" novalidate>
+        <div class="form-group">
+          <label for="username">Username</label>
+          <input
+            id="username"
+            name="username"
+            type="text"
+            placeholder="Enter your username"
+            autocomplete="username"
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input
+            id="email"
+            name="email"
+            type="email"
+            placeholder="Enter your email"
+            autocomplete="email"
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input
+            id="password"
+            name="password"
+            type="password"
+            placeholder="Enter your password"
+            autocomplete="new-password"
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="confirmPassword">Confirm Password</label>
+          <input
+            id="confirmPassword"
+            name="confirmPassword"
+            type="password"
+            placeholder="Confirm your password"
+            autocomplete="new-password"
+          >
+        </div>
+
+        <div class="register-actions">
+          <button id="cancelRegister" class="button-secondary" type="button">CANCEL</button>
+          <button id="submitRegister" type="submit">REGISTER</button>
+        </div>
+      </form>
+
+      <p class="demo-note">Demo only. Do not use a real password.</p>
+    </section>
+  </div>
 </body>
 </html>
