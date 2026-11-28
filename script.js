@@ -13,7 +13,7 @@ bmiForm.addEventListener("submit", (event) => {
   const heightText = heightInput.value.trim();
 
   if (weightText === "" || heightText === "") {
-    alert("Vui lòng nhập đầy đủ cân nặng và chiều cao");
+    alert("Please enter your full weight and height");
     return;
   }
 
@@ -21,12 +21,12 @@ bmiForm.addEventListener("submit", (event) => {
   const heightInCm = Number(heightText);
 
   if (!Number.isFinite(weight) || weight <= 0) {
-    alert("Cân nặng phải là một số lớn hơn 0");
+    alert("Weight must be a number greater than 0");
     return;
   }
 
   if (!Number.isFinite(heightInCm) || heightInCm <= 0) {
-    alert("Chiều cao phải là một số lớn hơn 0");
+    alert("Height must be a number greater than 0");
     return;
   }
 
@@ -37,10 +37,10 @@ bmiForm.addEventListener("submit", (event) => {
   resultSection.hidden = false;
 
   if (bmi < 18.5) {
-    alert("Bạn đang thiếu cân");
+    alert("you are underweight");
   } else if (bmi < 25) {
-    alert("Bạn có cân nặng bình thường");
+    alert("you have a normal weight");
   } else {
-    alert("Bạn đang thừa cân");
+    alert("you are overweight");
   }
 });
